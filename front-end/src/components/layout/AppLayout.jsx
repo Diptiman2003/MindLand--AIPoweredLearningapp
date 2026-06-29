@@ -1,0 +1,24 @@
+import React, { useState } from 'react';
+import Header from './Header';
+import Sidebar from './Sidebar';
+
+const AppLayout = ({ children }) => {
+  const [isSidebarOpen, setSidebarOpen] = useState(false)
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!isSidebarOpen)
+  }
+  return (
+    <div className="flex h-screen bg-neutral-50 text-neutral-900">
+      <Sidebar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <Header toggleSidebar={toggleSidebar} />
+        <main className="flex-1 overflow-hidden overflow-y-auto p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export default AppLayout
